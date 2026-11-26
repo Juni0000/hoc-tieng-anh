@@ -40,6 +40,7 @@ const TOPICS = [
       { word: "delicious", ipa: "/dɪˈlɪʃəs/", vi: "ngon", ex: "This soup is delicious!", exVi: "Món súp này ngon quá!" },
       { word: "spicy", ipa: "/ˈspaɪsi/", vi: "cay", ex: "Is this dish spicy?", exVi: "Món này có cay không?" },
       { word: "hungry", ipa: "/ˈhʌŋɡri/", vi: "đói", ex: "I'm hungry. Let's eat!", exVi: "Tôi đói rồi. Đi ăn thôi!" },
+      { word: "thirsty", ipa: "/ˈθɝː.sti/", vi: "khát", ex: "I'm thirsty. Let's drink!", exVi: "Tôi đói rồi. Đi ăn thôi!" },
     ],
   },
   {
