@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn English · Học tiếng Anh</title>
+  <meta name="description" content="Học tiếng Anh: từ vựng theo chủ đề, viết, đọc hiểu, nói.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- THANH TRÊN CÙNG: logo + nút bật/tắt bản dịch -->
+  <header class="top">
+    <a class="logo" href="#/vocabulary">📘 Learn English</a>
+    <button id="nut-dich" class="nut-dich" type="button" aria-pressed="true">
+      🇻🇳 <span id="chu-nut-dich">Hide Vietnamese</span>
+    </button>
+  </header>
+
+  <!-- MENU 4 KỸ NĂNG -->
+  <nav class="menu">
+    <a href="#/vocabulary" data-route="vocabulary">📚 Vocabulary<small class="vi">Từ vựng</small></a>
+    <a href="#/writing" data-route="writing">✍️ Writing<small class="vi">Viết</small></a>
+    <a href="#/reading" data-route="reading">📖 Reading<small class="vi">Đọc hiểu</small></a>
+    <a href="#/speaking" data-route="speaking">🎤 Speaking<small class="vi">Nói</small></a>
+  </nav>
+
+  <!-- NỘI DUNG CHÍNH: JavaScript sẽ "vẽ" vào đây tùy trang đang mở -->
+  <main id="app" class="khung"></main>
+
+  <footer>Week 2 · Học vibe coding</footer>
+
+  <!-- Nạp dữ liệu trước, rồi mới nạp code xử lý -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

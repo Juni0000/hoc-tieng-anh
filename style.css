@@ -1,0 +1,355 @@
+/* ============================================
+   1. BẢNG MÀU: nền sáng, chữ tối, dễ đọc
+   ============================================ */
+:root {
+  --nen: #f7f7f4;          /* nền trang: trắng ngà, đỡ chói hơn trắng tinh */
+  --nen-the: #ffffff;      /* nền khung thẻ */
+  --vien: #e3e3dd;
+  --chu: #1f2328;          /* chữ chính: gần đen */
+  --chu-phu: #5c6370;      /* chữ phụ: xám đậm, vẫn dễ đọc */
+  --chinh: #2457d6;        /* màu chủ đạo: xanh dương */
+  --chinh-nhat: #e8eefc;
+  --xanh-la: #1a7f4b;      /* "đã thuộc" */
+  --xanh-la-nhat: #e3f4ea;
+  --cam: #b45309;          /* "chưa thuộc" */
+  --cam-nhat: #fdf0e1;
+  --bo-goc: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  background: var(--nen);
+  color: var(--chu);
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+/* Khi bấm "Hide Vietnamese", JS thêm class "an-dich" vào <body>,
+   lúc đó mọi phần có class "vi" sẽ bị ẩn */
+body.an-dich .vi { display: none !important; }
+
+.vi { color: var(--chu-phu); }
+
+button { font: inherit; cursor: pointer; }
+
+/* ============================================
+   2. THANH TRÊN CÙNG + MENU
+   ============================================ */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--chu);
+  text-decoration: none;
+}
+
+.nut-dich {
+  border: 1px solid var(--vien);
+  background: var(--nen-the);
+  color: var(--chu);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.menu a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 6px;
+  border-radius: var(--bo-goc);
+  text-decoration: none;
+  color: var(--chu);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+
+.menu a small { font-weight: 400; font-size: 0.75rem; }
+
+.menu a:hover { background: var(--nen-the); border-color: var(--vien); }
+
+/* Mục đang mở được tô màu (JS thêm class "dang-mo") */
+.menu a.dang-mo {
+  background: var(--chinh-nhat);
+  color: var(--chinh);
+  border-color: #c9d6f7;
+}
+
+/* ============================================
+   3. KHUNG NỘI DUNG CHUNG
+   ============================================ */
+.khung {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+h1 { font-size: 1.7rem; line-height: 1.3; }
+.tieu-de { margin-bottom: 20px; }
+
+.quay-lai {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--chinh);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ============================================
+   4. DANH SÁCH CHỦ ĐỀ
+   ============================================ */
+.luoi-chu-de {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* tự chia cột theo độ rộng */
+  gap: 16px;
+}
+
+.the-chu-de {
+  display: block;
+  background: var(--nen-the);
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-goc);
+  padding: 20px;
+  text-decoration: none;
+  color: var(--chu);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.the-chu-de:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.the-chu-de .icon { font-size: 2rem; }
+.the-chu-de h2 { font-size: 1.2rem; margin-top: 6px; }
+.the-chu-de .tien-do-chu { font-size: 0.85rem; color: var(--chu-phu); margin-top: 10px; }
+
+/* Thanh tiến độ */
+.thanh {
+  height: 8px;
+  background: var(--vien);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.thanh > div {
+  height: 100%;
+  background: var(--xanh-la);
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+/* ============================================
+   5. FLASHCARD (thẻ lật)
+   ============================================ */
+.hoc {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.dau-hoc {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  color: var(--chu-phu);
+}
+
+.the-lat {
+  perspective: 1200px;     /* tạo chiều sâu 3D cho hiệu ứng lật */
+  margin: 20px 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.the-lat:focus-visible .mat { outline: 3px solid var(--chinh); outline-offset: 3px; }
+
+.the-lat-trong {
+  position: relative;
+  height: 300px;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+/* Khi lật: xoay 180 độ quanh trục dọc */
+.the-lat.da-lat .the-lat-trong { transform: rotateY(180deg); }
+
+.mat {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;   /* ẩn mặt sau khi đang quay lưng lại */
+  -webkit-backface-visibility: hidden;
+  background: var(--nen-the);
+  border: 1px solid var(--vien);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 6px;
+}
+
+.mat-sau { transform: rotateY(180deg); }
+
+.tu { font-size: 2.4rem; font-weight: 700; }
+.phien-am { color: var(--chu-phu); font-size: 1.1rem; }
+.nghia { font-size: 1.6rem; font-weight: 700; color: var(--chinh); }
+.vi-du { font-size: 1.05rem; margin-top: 12px; font-style: italic; }
+.goi-y { font-size: 0.8rem; color: var(--chu-phu); margin-top: 14px; }
+
+.nut-loa {
+  border: 1px solid var(--vien);
+  background: var(--nen);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.nut-loa:hover { background: var(--chinh-nhat); }
+
+/* Nhãn trạng thái ở góc thẻ */
+.nhan {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.nhan.thuoc { background: var(--xanh-la-nhat); color: var(--xanh-la); }
+
+/* ============================================
+   6. CÁC NÚT ĐIỀU KHIỂN
+   ============================================ */
+.dieu-khien {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr auto;
+  gap: 10px;
+}
+
+.nut {
+  border: 1px solid var(--vien);
+  background: var(--nen-the);
+  color: var(--chu);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.3;
+}
+
+.nut small { font-weight: 400; font-size: 0.75rem; }
+.nut:hover { border-color: var(--chu-phu); }
+
+.nut.chua { background: var(--cam-nhat); color: var(--cam); border-color: #f5d3ad; }
+.nut.thuoc { background: var(--xanh-la-nhat); color: var(--xanh-la); border-color: #b5e0c7; }
+
+.phim-tat {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--chu-phu);
+  margin-top: 16px;
+}
+
+.phim-tat kbd {
+  border: 1px solid var(--vien);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 6px;
+  background: var(--nen-the);
+  font-family: inherit;
+}
+
+.nut-chu {
+  background: none;
+  border: none;
+  color: var(--chu-phu);
+  text-decoration: underline;
+  font-size: 0.85rem;
+  margin-top: 20px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Màn hình chúc mừng khi thuộc hết */
+.chuc-mung {
+  text-align: center;
+  background: var(--xanh-la-nhat);
+  border-radius: var(--bo-goc);
+  padding: 16px;
+  margin-bottom: 8px;
+  color: var(--xanh-la);
+  font-weight: 600;
+}
+
+/* ============================================
+   7. TRANG "COMING SOON"
+   ============================================ */
+.sap-co {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--nen-the);
+  border: 1px dashed var(--vien);
+  border-radius: var(--bo-goc);
+}
+
+.sap-co .icon { font-size: 3rem; }
+
+footer {
+  text-align: center;
+  color: var(--chu-phu);
+  font-size: 0.8rem;
+  padding: 20px;
+}
+
+/* ============================================
+   8. ĐIỆN THOẠI (màn hình hẹp hơn 600px)
+   ============================================ */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .menu { gap: 4px; padding: 0 12px; }
+  .menu a { font-size: 0.8rem; padding: 8px 2px; }
+  .khung { padding: 20px 16px 32px; }
+  .tu { font-size: 2rem; }
+  .the-lat-trong { height: 280px; }
+
+  /* 4 nút thành 2 hàng: [Chưa thuộc][Đã thuộc] ở trên, [←][→] ở dưới */
+  .dieu-khien { grid-template-columns: 1fr 1fr; }
+  .dieu-khien .chua { order: 1; }
+  .dieu-khien .thuoc { order: 2; }
+  .dieu-khien .truoc { order: 3; }
+  .dieu-khien .sau { order: 4; }
+  .phim-tat { display: none; }  /* điện thoại không có bàn phím */
+}
